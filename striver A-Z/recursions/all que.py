@@ -34,3 +34,53 @@ def pal(s):
         return False
     return pal(s[1:-1])
 print("abcba")
+
+#6 check if prime or not
+def isprime(n,i):
+    if n<=1:
+        return False
+    #if i==n:
+     #   return True
+    #OR 
+    if i*i>n:
+        return True
+    if n%i==0:
+        return False
+    return isprime(n,i+1)
+print(isprime(1,2))
+
+#7 reverse an array 
+nums=list(map(int,input().split()))
+def rev(nums,left,right):
+    if left>=right:
+        return False
+    nums[left],nums[right]=nums[right],nums[left]
+    return rev(nums,left+1,right-1)
+print(rev(nums,0,len(nums)-1))
+
+#8 check if given array is sorted or not
+nums=list(map(int,input().split()))
+n=len(nums)
+def sor(i,count):
+    if count>1:
+        return False
+    if n==i:
+        return True
+    if nums[i]>nums[(i+1)%n]:
+        return False
+    return sor(i+1,count)
+print(sor(0,0))
+
+#9 cal the sum of given nos digit
+def sumd(n):
+    if n==0:
+        return 0
+    return n%10+sumd(n//10)
+print(sumd(578))
+
+#10 fibonacci
+def fib(n):
+    if n==0 or n==1:
+        return n
+    return fib(n-1)+fib(n-2)
+print(fib(4))
